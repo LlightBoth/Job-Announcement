@@ -8,45 +8,19 @@ let selectedUserId = null; // Track selected user for modal actions
 // Initialize employee data
 const initEmployees = async () => {
     try {
-        // Fetch users from database JSON directly to ensure it works with JSON edits
-        const response = await fetch('../../../Database/users.json');
-        const jsonUsers = await response.json();
-        
-        let localUsers = JSON.parse(localStorage.getItem('users')) || [];
-        
-        // Merge jsonUsers with localUsers (registered ones)
-        const mergedUsers = [...jsonUsers];
-        localUsers.forEach(localUser => {
-            if (!mergedUsers.some(u => u.email.toLowerCase() === localUser.email.toLowerCase())) {
-                mergedUsers.push(localUser);
-            }
-        });
-        
-        // Synchronize merged register back to localStorage for login/auth
-        localStorage.setItem('users', JSON.stringify(mergedUsers));
-
-        // Read status overrides from LocalStorage
-        const statusOverrides = JSON.parse(localStorage.getItem('user_statuses')) || {};
-        
-        // Map status overrides and default to active
-        allEmployees = mergedUsers.map(user => ({
+        const response = await window.apiFetch('/api/users');
+        const data = await response.json();
+        allEmployees = (data.users || []).map(user => ({
             ...user,
-            status: statusOverrides[user.email] || user.status || 'active'
+            status: user.status || 'Active'
         }));
-
         filteredEmployees = [...allEmployees];
         renderEmployeeTable();
         setupEventListeners();
     } catch (error) {
-        console.error("Failed to load employee roster profiles:", error);
-        document.getElementById('employeeTableBody').innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    <i class="bi bi-exclamation-triangle" style="font-size: 1.5rem; color: var(--accent-warning);"></i>
-                    <p class="mt-1">Failed to fetch database information. Check console error registers.</p>
-                </td>
-            </tr>
-        `;
+        console.error('Failed to load employee roster:', error);
+        const body = document.getElementById('employeeTableBody');
+        if (body) body.innerHTML = '<tr><td colspan="4">Unable to load users from the server.</td></tr>';
     }
 };
 

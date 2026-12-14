@@ -47,6 +47,22 @@
       "ceo": "Michael Roberts",
       "status": "Active",
       "address": "800 Sunset Boulevard, Los Angeles, CA, USA"
+    },
+    {
+      "id": 4,
+      "name": "C3",
+      "logo": "../../../Assets/images/default.png",
+      "location": "",
+      "website": "#",
+      "industry": "",
+      "employees": "1-50",
+      "description": "",
+      "email": "",
+      "phone": "",
+      "founded": 2026,
+      "ceo": "",
+      "status": "Active",
+      "address": ""
     }
   ]
 }

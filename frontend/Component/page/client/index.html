@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" theme-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Board Navigation and Footer</title>
+  <script src="../../../Assets/js/api-config.js"></script>
+<script>
+    // Ensure relative imports (CSS, JS, images, links) resolve correctly when Cloudflare Pages
+    // rewrites /Component/page/client/index.html to /Component/page/client (without trailing slash)
+    if (location.protocol.startsWith('http') && location.pathname.includes('/Component/page/client')) {
+      document.write('<base href="' + location.origin + '/Component/page/client/">');
+    }
+  </script>
+  <link rel="stylesheet" href="../../../Assets/css/style.css">
+  <link rel="stylesheet" href="../../../Assets/css/client/home.css">
+  
+</head>
+<body>
+  <!-- Header Content -->
+  <header class="header" style="padding: 0; width: 100%;"></header>
+    
+
+  <!-- Main Content -->
+  <main class="main-content">
+      <div class="hero-section hero-banner-wrapper">
+        <img src="../../../Assets/images/hero-1.jpg" alt="Get Started Banner">
+        
+        <div class="hero-content">
+          <h1 class="text-heading glow-text">Start Your Journey</h1>
+          <p class="text-muted-hero mb-1">Discover the jobs we had offered.</p>
+          <a href="./jobs.html" class="btn btn-primary ">Discover Now</a>
+        </div>
+      </div>
+      
+      <div class="row py-4">
+        <div class="col-4 hero-footer">
+          <div class="card text-center hero-img-1">
+            <div class="card_body p-4 hero-text">
+              <h3 class="glow-text mb-1" style="font-size: 1.15rem;">Trusted & Verified</h3>
+              <p style="font-size: 0.875rem; margin: 0;">100% verified listings</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-4 hero-footer">
+          <div class="card text-center hero-img-2">
+            <div class="card_body p-4 hero-text">
+              <h3 class="glow-text mb-1" style="font-size: 1.15rem;">10k+ Active Users</h3>
+              <p style="font-size: 0.875rem; margin: 0;">Growing tech community</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-4 hero-footer">
+          <div class="card text-center hero-img-3">
+            <div class="card_body p-4 hero-text">
+              <h3 class="glow-text mb-1" style="font-size: 1.15rem;">Lightning Fast</h3>
+              <p style="font-size: 0.875rem; margin: 0;">Direct employer response</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opportunity Job -->
+      <div class="shadow-sm py-4">
+        
+        <div class="w-full flex-center my-3" style="flex-direction: column;">
+          <h1 class="text-heading my-4" style="font-size: 2.5rem;">Why Choose Us</h1>
+        </div>
+
+        <div class="opportunity row flex-between">
+          
+          <section class="col-6" style="padding-left: 64px;">
+            <h3 class="text-heading" style="font-size: 1.75rem; margin-bottom: 1rem;">Premium Verification</h3>
+            <p class="text-muted mb-4" style="max-width: 500px;">
+              Every job listed on our platform passes through a thorough verification workflow to insulate you from ghost listings, old posts, and generic recruiter spam.
+            </p>
+            <a href="./about.html" class="btn-primary btn">Learn more</a>
+          </section>
+
+          <section class="col-6">
+            <img src="../../../Assets/images/photo_9_2026-05-28_02-27-14.jpg" alt="Technical verification team interface">
+          </section>
+
+        </div>
+
+      </div>
+      
+
+      <!-- Grid for Job -->
+      <div class="py-4">
+        <div class="w-full flex-center my-4">
+          <h1 >Most Picked Jobs</h1>
+          <p class="my-4">
+            Explore top-tier positions offering excellent benefits, modern engineering stacks, and highly competitive market salaries.
+          </p>
+        </div>
+  
+        
+        <div class="job-grid" id="home-jobs-target">
+          <!-- Dynamic jobs from jobs.json rendered here -->
+          <!-- Card 1 -->
+          <article class="card">
+            <div class="card_header">
+              <img src="../../../Assets/images/fullstack.jpg" alt="Full Stack">
+
+              <span class="badge badge--fulltime">Full-Time</span>
+
+              <span class="category">Engineering</span>
+            </div>
+
+            <div class="card_body">
+              <h3 class="text-heading">Senior Full-Stack</h3>
+
+              <p class="company">TechNova Solutions</p>
+
+              <p class="text-muted">
+                Design scalable client distribution modules and manage backend integrations utilizing Entity Framework Core.
+              </p>
+            </div>
+
+            <div class="card_footer">
+              <span class="text-price">$140k - $165k</span>
+              <a href="./jobs.html" class="btn-primary">View Job</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="card_header">
+              <img src="../../../Assets/images/mobile.jpg" alt="Flutter">
+
+              <span class="badge badge--remote">Remote</span>
+
+              <span class="category">Mobile</span>
+            </div>
+
+            <div class="card_body">
+              <h3 class="text-heading">Mobile App Developer</h3>
+
+              <p class="company">PixelSoft Studio</p>
+
+              <p class="text-muted">
+                Build high-performance Flutter applications with Firebase integration and modern REST APIs.
+              </p>
+            </div>
+
+            <div class="card_footer">
+              <span class="text-price">$95k - $120k</span>
+              <a href="./jobs.html" class="btn-primary">View Job</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <div class="card_header">
+              <img src="../../../Assets/images/dev-op.jpg" alt="DevOps">
+
+              <span class="badge badge--remote">Remote</span>
+
+              <span class="category">DevOps</span>
+            </div>
+
+            <div class="card_body">
+              <h3 class="text-heading">DevOps Engineer</h3>
+
+              <p class="company">CloudStack Inc.</p>
+
+              <p class="text-muted">
+                Automate deployment pipelines and maintain Kubernetes clusters across AWS infrastructure.
+              </p>
+            </div>
+
+            <div class="card_footer">
+              <span class="text-price">$125k - $150k</span>
+              <a href="./jobs.html" class="btn-primary">View Job</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="card_header">
+              <img src="../../../Assets/images/ux-ui.jpg" alt="UI UX">
+
+              <span class="badge badge--fulltime">Full-Time</span>
+
+              <span class="category">Design</span>
+            </div>
+
+            <div class="card_body">
+              <h3 class="text-heading">UI/UX Product Designer</h3>
+
+              <p class="company">Creative Labs</p>
+
+              <p class="text-muted">
+                Create intuitive user experiences and beautiful enterprise SaaS interface systems.
+              </p>
+            </div>
+
+            <div class="card_footer">
+              <span class="text-price">$85k - $110k</span>
+              <a href="./jobs.html" class="btn-primary">View Job</a>
+            </div>
+          </article>
+
+        </div>
+
+  </main>
+
+  <!-- Footer Content -->
+  <footer class="footer-content"></footer>
+
+  <!-- Load Header/Navigation and Footer -->
+  <script src="../../layout/client_layout.js" ></script>
+  <script src="../../../Assets/js/mode.js"></script>
+  <!-- <script src="../../../Assets/js/home.js"></script> -->
+
+
+</body>
+</html>

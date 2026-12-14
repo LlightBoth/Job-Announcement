@@ -9,7 +9,7 @@ let selectedCompanyId = null; // Track selected company for modal actions
 const initCustomers = async () => {
     try {
         // Fetch companies from database JSON directly to ensure it works with JSON edits
-        const response = await fetch('../../../Database/companies.json');
+        const response = await window.apiFetch('/api/companies');
         const data = await response.json();
         const companiesList = data.companies || data;
         

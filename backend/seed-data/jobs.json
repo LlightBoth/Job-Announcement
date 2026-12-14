@@ -6,7 +6,12 @@
       "category_id": 1,
       "type": "fulltime",
       "badgeText": "Full-Time",
-      "benefit": ["Health Insurance", "Annual Bonus", "Remote Work Option", "Paid Vacation"],
+      "benefit": [
+        "Health Insurance",
+        "Annual Bonus",
+        "Remote Work Option",
+        "Paid Vacation"
+      ],
       "work_date": "Monday - Friday, 9:00 AM - 6:00 PM",
       "desc": "Design scalable client distribution modules and manage backend integrations utilizing Entity Framework Core and premium REST architecture.",
       "requirement": "5+ years experience with C#, .NET, React, REST APIs, and SQL Server.",
@@ -21,7 +26,12 @@
       "category_id": 2,
       "type": "fulltime",
       "badgeText": "Full-Time",
-      "benefit": ["Flexible Working Hours", "Health Insurance", "Training Budget", "Performance Bonus"],
+      "benefit": [
+        "Flexible Working Hours",
+        "Health Insurance",
+        "Training Budget",
+        "Performance Bonus"
+      ],
       "work_date": "Monday - Friday, 8:30 AM - 5:30 PM",
       "desc": "Create intuitive user experiences and modern interface systems for enterprise SaaS platforms.",
       "requirement": "Strong Figma skills, 3+ years experience in UI/UX design.",
@@ -36,7 +46,12 @@
       "category_id": 3,
       "type": "remote",
       "badgeText": "Remote",
-      "benefit": ["Work From Home", "Internet Allowance", "Paid Holidays", "Career Development"],
+      "benefit": [
+        "Work From Home",
+        "Internet Allowance",
+        "Paid Holidays",
+        "Career Development"
+      ],
       "work_date": "Flexible Schedule",
       "desc": "Lead paid advertising campaigns and optimize conversion funnels across multiple digital platforms.",
       "requirement": "Experience with SEO, Meta Ads, Google Ads, and analytics tools.",
@@ -51,7 +66,12 @@
       "category_id": 1,
       "type": "contract",
       "badgeText": "Contract",
-      "benefit": ["Remote Work", "Project Bonus", "Flexible Hours", "Learning Budget"],
+      "benefit": [
+        "Remote Work",
+        "Project Bonus",
+        "Flexible Hours",
+        "Learning Budget"
+      ],
       "work_date": "Contract Based",
       "desc": "Develop scalable microservices and cloud-native backend services.",
       "requirement": "Node.js, Express, MongoDB, AWS experience required.",
@@ -66,7 +86,11 @@
       "category_id": 4,
       "type": "parttime",
       "badgeText": "Part-Time",
-      "benefit": ["Medical Insurance", "Paid Leave", "Flexible Schedule"],
+      "benefit": [
+        "Medical Insurance",
+        "Paid Leave",
+        "Flexible Schedule"
+      ],
       "work_date": "Monday - Friday, 1:00 PM - 6:00 PM",
       "desc": "Support recruitment, onboarding, and employee engagement initiatives.",
       "requirement": "2+ years HR experience, strong communication skills.",
@@ -81,7 +105,12 @@
       "category_id": 1,
       "type": "remote",
       "badgeText": "Remote",
-      "benefit": ["Remote Work", "Equipment Allowance", "Health Insurance", "Paid Holidays"],
+      "benefit": [
+        "Remote Work",
+        "Equipment Allowance",
+        "Health Insurance",
+        "Paid Holidays"
+      ],
       "work_date": "Flexible Schedule",
       "desc": "Build and maintain high-performance mobile applications.",
       "requirement": "Flutter, Dart, Firebase, REST API integration experience.",
@@ -96,7 +125,12 @@
       "category_id": 5,
       "type": "fulltime",
       "badgeText": "Full-Time",
-      "benefit": ["Annual Bonus", "Health Insurance", "Retirement Plan", "Training Programs"],
+      "benefit": [
+        "Annual Bonus",
+        "Health Insurance",
+        "Retirement Plan",
+        "Training Programs"
+      ],
       "work_date": "Monday - Friday, 8:00 AM - 5:00 PM",
       "desc": "Analyze business data and generate actionable insights.",
       "requirement": "SQL, Excel, Power BI, dashboarding experience.",
@@ -111,7 +145,11 @@
       "category_id": 6,
       "type": "fulltime",
       "badgeText": "Full-Time",
-      "benefit": ["Performance Bonus", "Health Insurance", "Paid Vacation"],
+      "benefit": [
+        "Performance Bonus",
+        "Health Insurance",
+        "Paid Vacation"
+      ],
       "work_date": "Monday - Friday, 9:00 AM - 5:00 PM",
       "desc": "Manage customer relationships and improve retention rates.",
       "requirement": "Strong communication, SaaS industry experience.",
@@ -126,7 +164,12 @@
       "category_id": 1,
       "type": "remote",
       "badgeText": "Remote",
-      "benefit": ["Remote Work", "Stock Options", "Health Insurance", "Learning Budget"],
+      "benefit": [
+        "Remote Work",
+        "Stock Options",
+        "Health Insurance",
+        "Learning Budget"
+      ],
       "work_date": "Flexible Schedule",
       "desc": "Automate deployment pipelines and maintain cloud infrastructure.",
       "requirement": "Docker, Kubernetes, Linux, CI/CD pipeline experience.",
@@ -141,7 +184,11 @@
       "category_id": 7,
       "type": "freelance",
       "badgeText": "Freelance",
-      "benefit": ["Work From Home", "Flexible Hours", "Performance Incentives"],
+      "benefit": [
+        "Work From Home",
+        "Flexible Hours",
+        "Performance Incentives"
+      ],
       "work_date": "Project Based",
       "desc": "Write SEO-friendly articles, blogs, and marketing content.",
       "requirement": "Strong writing portfolio and SEO knowledge.",

@@ -8,11 +8,9 @@ all_companies = [];
 // ==========================================
 const Get_Companies = async() => {
     try {
-        const response = await fetch('../../../Database/companies.json');
+        const response = await window.apiFetch('/api/companies');
         const data = await response.json();
-        const baseCompanies = data.companies || [];
-        const customCompanies = JSON.parse(localStorage.getItem('companies')) || [];
-        all_companies = [...customCompanies, ...baseCompanies];
+        all_companies = data.companies || [];
         renderCompanies(all_companies);
     } catch (error) {
         console.error("Failed to fetch companies:", error);

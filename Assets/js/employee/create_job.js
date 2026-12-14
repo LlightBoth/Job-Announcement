@@ -1,3 +1,5 @@
+const API_BASE = window.API_BASE_URL;
+
 // Recruiter Workspace Job Posting Creator controller
 document.addEventListener('DOMContentLoaded', async () => {
     const companySelect = document.getElementById('jobCompanySelect');
@@ -10,8 +12,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1. Populate Dropdowns
     try {
         const [companiesRes, categoriesRes] = await Promise.all([
-            fetch('../../../Database/companies.json'),
-            fetch('../../../Database/categories.json')
+            fetch(`${API_BASE}/api/companies`),
+            fetch(`${API_BASE}/api/categories`)
         ]);
 
         const compData = await companiesRes.json();
@@ -42,7 +44,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 2. Submit Handler
     if (form) {
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const title = document.getElementById('jobTitleInput').value.trim();
@@ -87,13 +89,21 @@ document.addEventListener('DOMContentLoaded', async () => {
                 createdAt: new Date().toISOString().split('T')[0]
             };
 
-            // Retrieve local listings database, push, and save
-            const customJobs = JSON.parse(localStorage.getItem('jobs')) || [];
-            customJobs.unshift(newJob);
-            localStorage.setItem('jobs', JSON.stringify(customJobs));
-
-            alert('Your job posting announcement was successfully published!');
-            window.location.href = './jobs.html';
+            try {
+                const response = await fetch(`${API_BASE}/api/jobs`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify(newJob)
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Unable to publish job.');
+                alert('Your job posting announcement was successfully published!');
+                window.location.href = './jobs.html';
+            } catch (error) {
+                console.error('Job creation failed:', error);
+                alert(error.message || 'Could not publish the job. Please try again.');
+            }
         });
     }
 });

@@ -8,7 +8,7 @@ all_categories = [];
 // ==========================================
 const Get_Categories = async() => {
     try {
-        const response = await fetch('../../../Database/categories.json');
+        const response = await window.apiFetch('/api/categories');
         const data = await response.json();
         if (!data.categories) return;
 

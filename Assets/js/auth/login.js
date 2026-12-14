@@ -1,10 +1,4 @@
-async function initDefaultAccounts() {
-    if (!localStorage.getItem('users')) {
-        const all_users = await fetch('../../../Database/users.json');
-        const user_res = await all_users.json();
-        const user_data = localStorage.setItem('users', JSON.stringify(user_res));
-    }
-}
+const API_BASE = window.API_BASE_URL;
 
 function showAlert(message, type) {
     const alertContainer = document.getElementById('alertContainer');
@@ -18,13 +12,6 @@ function showAlert(message, type) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initDefaultAccounts();
-
-    // if (localStorage.getItem('currentUser')) {
-    //     window.location.href = '../client/home.html';
-    //     return;
-    // }
-
     const loginForm = document.getElementById('loginForm');
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
@@ -39,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (loginForm) {
-        loginForm.addEventListener('submit', (e) => {
+        loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const email = emailInput.value.trim().toLowerCase();
@@ -50,36 +37,40 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            const users = JSON.parse(localStorage.getItem('users')) || [];
-            const user = users.find(u => u.email.toLowerCase() === email);
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email, password }),
+                });
+                const data = await res.json();
 
-            if (!user) {
-                showAlert('No account found with that email address.', 'error');
-                return;
-            }
+                if (!res.ok) {
+                    showAlert(data.message || 'Login failed.', 'error');
+                    return;
+                }
 
-            if (user.password !== password) {
-                showAlert('Incorrect password. Please try again.', 'error');
-                return;
-            }
-            
-            
-            localStorage.setItem('currentUser', JSON.stringify(user));
-            showAlert('Login successful! Redirecting...', 'success');
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+                showAlert('Login successful! Redirecting...', 'success');
 
-            const submitBtn = loginForm.querySelector('.btn-primary');
-            if (submitBtn) submitBtn.disabled = true;
+                const submitBtn = loginForm.querySelector('.btn-primary');
+                if (submitBtn) submitBtn.disabled = true;
 
-            if (user.is_role === 1) {
+                if (data.user.is_role === 1) {
+                    setTimeout(() => {
+                        window.location.href = '../employee/dashboard.html';
+                    }, 1000);
+                    return;
+                }
+
                 setTimeout(() => {
-                    window.location.href = '../employee/dashboard.html';
+                    window.location.href = '../client/index.html';
                 }, 1000);
-                return;
+            } catch (err) {
+                console.error('Login error:', err);
+                showAlert('Unable to connect to server. Please try again.', 'error');
             }
-
-            setTimeout(() => {
-                window.location.href = '../client/index.html';
-            }, 1000);
         });
     }
 });

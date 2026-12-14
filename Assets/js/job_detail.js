@@ -12,9 +12,9 @@ let all_company = [];
 const Get_Job_Detail = async() => {
     try {
         const [jobRes, categoryRes, companyRes] = await Promise.all([
-            fetch('../../../Database/jobs.json'),
-            fetch('../../../Database/categories.json'),
-            fetch('../../../Database/companies.json'),
+            window.apiFetch('/api/jobs'),
+            window.apiFetch('/api/categories'),
+            window.apiFetch('/api/companies'),
         ]);
         // Fetch Data from Json
         const jobData = await jobRes.json();
@@ -24,11 +24,8 @@ const Get_Job_Detail = async() => {
         if (!jobData.jobs || !categoryData.categories || !companyData.companies) return;
 
         const baseJobs = jobData.jobs || [];
-        const customJobs = JSON.parse(localStorage.getItem('jobs')) || [];
-        const deletedIds = JSON.parse(localStorage.getItem('deleted_job_ids')) || [];
-
-        // Stored to local data
-        const all_job = [...customJobs, ...baseJobs].filter(job => !deletedIds.includes(Number(job.id)) && !deletedIds.includes(String(job.id)));
+        // PostgreSQL is the source of truth for job listings.
+        const all_job = baseJobs;
         all_category = categoryData.categories;
         all_company = companyData.companies;
 

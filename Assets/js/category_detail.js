@@ -15,9 +15,9 @@ const Get_All_Category_Detail = async () => {
 
     try {
         const [jobRes, categoryRes, companyRes] = await Promise.all([
-            fetch('../../../Database/jobs.json'),
-            fetch('../../../Database/categories.json'),
-            fetch('../../../Database/companies.json')
+            window.apiFetch('/api/jobs'),
+            window.apiFetch('/api/categories'),
+            window.apiFetch('/api/companies')
         ]);
         // Get JSON Data
         const jobData = await jobRes.json();

@@ -28,9 +28,9 @@ const Get_Apply_Detail = async() => {
         }
 
         const [jobRes, categoryRes, companyRes] = await Promise.all([
-            fetch('../../../Database/jobs.json'),
-            fetch('../../../Database/categories.json'),
-            fetch('../../../Database/companies.json'),
+            window.apiFetch('/api/jobs'),
+            window.apiFetch('/api/categories'),
+            window.apiFetch('/api/companies'),
         ]);
         // Fetch Data from Json
         const jobData = await jobRes.json();
@@ -112,7 +112,9 @@ fileInput.addEventListener('change', (e) => {
         cvImageWrapper.style.display = 'block';
 
         if (file.type.startsWith('image/')) {
-            previewImg.src = URL.createObjectURL(file);
+            if (previewImg.dataset.objectUrl) URL.revokeObjectURL(previewImg.dataset.objectUrl);
+            previewImg.dataset.objectUrl = URL.createObjectURL(file);
+            previewImg.src = previewImg.dataset.objectUrl;
             previewImg.style.display = 'inline-block';
             previewDocIcon.style.display = 'none';
         } else {
@@ -133,6 +135,8 @@ function resetUploadFields() {
     cvContainer.style.display = 'block';
     cvImageWrapper.style.display = 'none';
     
+    if (previewImg.dataset.objectUrl) URL.revokeObjectURL(previewImg.dataset.objectUrl);
+    previewImg.dataset.objectUrl = "";
     previewImg.src = "";
     previewImg.style.display = 'none';
     previewDocIcon.style.display = 'none';
@@ -148,50 +152,64 @@ btnCancel.addEventListener('click', () => {
 // ==========================================
 const applyForm = document.querySelector('form');
 if (applyForm) {
-    applyForm.addEventListener('submit', (e) => {
+    applyForm.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         if (!fileInput.files || fileInput.files.length === 0) {
             alert('Please select and upload your CV/Resume file.');
             return;
         }
-
-        const file = fileInput.files[0];
-        const coverLetter = txtCoverLetter ? txtCoverLetter.value.trim() : '';
-
-        // Retrieve current logged in user details if available
-        const currentUserStr = localStorage.getItem('currentUser');
-        let candidateName = "Anonymous Candidate";
-        let candidateEmail = "anonymous@example.com";
-        let candidatePhone = "+855 00 000 000";
-
-        if (currentUserStr) {
-            const currentUser = JSON.parse(currentUserStr);
-            candidateName = currentUser.fullname || candidateName;
-            candidateEmail = currentUser.email || candidateEmail;
-            candidatePhone = currentUser.phone || candidatePhone;
+        if (!currentJob) {
+            alert('The selected job could not be loaded. Please return to the job listing and try again.');
+            return;
         }
 
-        const newApp = {
-            id: 'app_' + Date.now(),
-            fullname: candidateName,
-            email: candidateEmail,
-            phone: candidatePhone,
-            jobTitle: currentJob ? currentJob.title : "Senior Full-Stack Engineer (C# / React)",
-            companyName: currentCompany ? currentCompany.name : "Nexus Financial Fintech",
-            coverLetter: coverLetter || "Please see my attached CV file.",
-            fileName: file.name,
-            status: "Pending",
-            appliedDate: new Date().toISOString().split('T')[0]
-        };
+        const file = fileInput.files[0];
+        if (file.size > 10 * 1024 * 1024) {
+            alert('CV file must be 10MB or smaller.');
+            return;
+        }
 
-        // Append to CV applications register in LocalStorage
-        const cvApps = JSON.parse(localStorage.getItem('cv_applications')) || [];
-        cvApps.unshift(newApp);
-        localStorage.setItem('cv_applications', JSON.stringify(cvApps));
+        const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        if (!currentUser) {
+            window.location.href = '../auth/login.html';
+            return;
+        }
 
-        alert('Congratulations! Your CV application was successfully submitted.');
-        window.location.href = '../client/index.html';
+        const formData = new FormData();
+        formData.append('cvFile', file);
+        formData.append('fullname', currentUser.fullname || 'Candidate');
+        formData.append('email', currentUser.email || '');
+        formData.append('phone', currentUser.phone || '');
+        formData.append('jobId', String(currentJob.id));
+        formData.append('jobTitle', currentJob.title || '');
+        formData.append('companyName', currentCompany ? currentCompany.name : '');
+        formData.append('coverLetter', txtCoverLetter ? txtCoverLetter.value.trim() : '');
+        formData.append('appliedDate', new Date().toISOString().slice(0, 10));
+
+        const submitButton = document.getElementById('btn_apply');
+        const originalLabel = submitButton ? submitButton.textContent : '';
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Submitting...';
+        }
+
+        try {
+            const response = await window.apiFetch('/api/applications', {
+                method: 'POST',
+                body: formData
+            });
+            alert('Your application and CV were uploaded successfully.');
+            window.location.href = '../client/index.html';
+        } catch (error) {
+            console.error('Application submission failed:', error);
+            alert(error.message || 'Could not submit your application.');
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalLabel;
+            }
+        }
     });
 }
 

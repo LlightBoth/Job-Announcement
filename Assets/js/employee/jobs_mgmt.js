@@ -13,9 +13,9 @@ let selectedJobId = null;
 const initJobsMgmt = async () => {
     try {
         const [jobsRes, companiesRes, categoriesRes] = await Promise.all([
-            fetch('../../../Database/jobs.json'),
-            fetch('../../../Database/companies.json'),
-            fetch('../../../Database/categories.json')
+            window.apiFetch('/api/jobs'),
+            window.apiFetch('/api/companies'),
+            window.apiFetch('/api/categories')
         ]);
 
         const jobsData = await jobsRes.json();
@@ -25,15 +25,10 @@ const initJobsMgmt = async () => {
         const baseJobs = jobsData.jobs || [];
         allCompanies = companiesData.companies || [];
         allCategories = categoriesData.categories || [];
-        cvApplications = JSON.parse(localStorage.getItem('cv_applications')) || [];
-
-        // Load custom created jobs from localStorage
-        const customJobs = JSON.parse(localStorage.getItem('jobs')) || [];
-        // Load local deleted job IDs overrides
-        const deletedIds = JSON.parse(localStorage.getItem('deleted_job_ids')) || [];
-
-        // Merge: combine base jobs and custom jobs, filtering out deleted ones
-        allJobs = [...customJobs, ...baseJobs].filter(job => !deletedIds.includes(Number(job.id)) && !deletedIds.includes(String(job.id)));
+        const applicationsResponse = await window.apiFetch('/api/applications');
+        const applicationsData = await applicationsResponse.json();
+        cvApplications = applicationsData.applications || [];
+        allJobs = baseJobs;
 
         filteredJobs = [...allJobs];
         renderJobsTable();

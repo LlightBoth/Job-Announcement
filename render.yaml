@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: job-portal
+    runtime: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    disk:
+      name: cv-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: UPLOAD_DIR
+        value: /var/data/cvs
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"

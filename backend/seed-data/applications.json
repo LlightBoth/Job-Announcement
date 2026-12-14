@@ -1,0 +1,44 @@
+[
+  {
+    "id": "app_1",
+    "jobId": 1,
+    "companyId": 1,
+    "fullname": "Manny",
+    "email": "manny@example.com",
+    "phone": "+855 77 666 555",
+    "jobTitle": "Senior Full-Stack Engineer (C# / React)",
+    "companyName": "MeanJob Bank",
+    "coverLetter": "I have 6 years of experience building enterprise systems in .NET and React.",
+    "fileName": "John_Doe_CV.pdf",
+    "status": "Interviewing",
+    "appliedDate": "2026-06-25"
+  },
+  {
+    "id": "app_2",
+    "jobId": 2,
+    "companyId": 2,
+    "fullname": "Jane Smith",
+    "email": "janesmith@example.com",
+    "phone": "+855 99 888 777",
+    "jobTitle": "UI/UX Product Designer",
+    "companyName": "Xme Digital Design",
+    "coverLetter": "I am passionate about creating clean, minimalistic, and highly intuitive interfaces.",
+    "fileName": "Jane_Smith_Portfolio.pdf",
+    "status": "Pending",
+    "appliedDate": "2026-06-27"
+  },
+  {
+    "id": "app_3",
+    "jobId": 3,
+    "companyId": 3,
+    "fullname": "Alice Johnson",
+    "email": "alicej@example.com",
+    "phone": "+855 12 345 678",
+    "jobTitle": "Digital Marketing Specialist",
+    "companyName": "BMCam Marketing",
+    "coverLetter": "I specialize in scaling startup traffic using organic SEO and targeted ad campaigns.",
+    "fileName": "Alice_Johnson_Resume.docx",
+    "status": "Hired",
+    "appliedDate": "2026-06-20"
+  }
+]

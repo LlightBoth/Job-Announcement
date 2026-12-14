@@ -1,3 +1,5 @@
+const API_BASE = window.API_BASE_URL;
+
 function showAlert(message, type) {
     const alertContainer = document.getElementById('alertContainer');
     if (!alertContainer) return;
@@ -19,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const termsCheckbox = document.getElementById('terms');
 
     if (registerForm) {
-        registerForm.addEventListener('submit', async(e) => {
+        registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const fullname = fullnameInput.value.trim();
@@ -38,52 +40,43 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAlert('Password must be at least 8 characters long.', 'error');
                 return;
             }
-            
+
             if (password !== confirmPassword) {
                 showAlert('Passwords do not match.', 'error');
                 return;
             }
-
-            
-            
 
             if (!agreeTerms) {
                 showAlert('You must agree to the Terms and Conditions.', 'error');
                 return;
             }
 
-            // Load and check JSON database
-            let all_users = [];
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ fullname, email, phone, password }),
+                });
+                const data = await res.json();
 
-            const user_res = await fetch("../../../Database/users.json");
-            all_users = await user_res.json();
+                if (!res.ok) {
+                    showAlert(data.message || 'Registration failed.', 'error');
+                    return;
+                }
 
-            const userExists = all_users.find(u => u.email === email.toLowerCase());
+                showAlert('Account created successfully! Redirecting to login...', 'success');
 
-            if (userExists) {
-                showAlert('An account with this email already exists.', 'error');
-                return;
+                const submitBtn = registerForm.querySelector('.btn-primary');
+                if (submitBtn) submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            } catch (err) {
+                console.error('Register error:', err);
+                showAlert('Unable to connect to server. Please try again.', 'error');
             }
-
-            const newUser = {
-                fullname,
-                email,
-                phone,
-                password
-            };
-
-            // Add user to JSON database and save localstorage
-            all_users.push(newUser);
-            localStorage.setItem('users', JSON.stringify(all_users));
-
-            showAlert('Account created successfully! Redirecting to login...', 'success');
-
-            const submitBtn = registerForm.querySelector('.btn-primary');
-            if (submitBtn) submitBtn.disabled = true;
-
-            setTimeout(() => {
-                window.location.href = 'login.html';
-            }, 1500);
         });
     }
 });
