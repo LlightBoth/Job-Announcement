@@ -1,41 +1,43 @@
 
 /*
- * API configuration
- * Local frontend: localhost:3000
- * Cloudflare frontend: Render backend
+ * Global API configuration
+ * Frontend: Cloudflare Workers
+ * Backend: Render
  */
 
-window.API_BASE_URL = window.API_BASE_URL || (
-  ["localhost", "127.0.0.1"].includes(window.location.hostname)
-    ? "http://localhost:3000"
-    : "https://job-announcement.onrender.com"
-);
+window.API_BASE_URL = "https://job-announcement.onrender.com";
 
 window.apiFetch = async function apiFetch(path, options = {}) {
-  const response = await fetch(`${window.API_BASE_URL}${path}`, {
-    ...options,
-    headers: {
-      ...(options.body && !(options.body instanceof FormData)
-        ? { "Content-Type": "application/json" }
-        : {}),
-      ...(options.headers || {})
-    },
-    credentials: "include"
-  });
+    const normalizedPath = path.startsWith("/")
+        ? path
+        : `/${path}`;
 
-  const data = await response.json().catch(() => ({}));
+    const response = await fetch(
+        `${window.API_BASE_URL}${normalizedPath}`,
+        {
+            ...options,
+            headers: {
+                ...(options.body && !(options.body instanceof FormData)
+                    ? { "Content-Type": "application/json" }
+                    : {}),
+                ...(options.headers || {})
+            },
+            credentials: "include"
+        }
+    );
 
-  if (!response.ok) {
-    const error = new Error(data.message || `Request failed (${response.status})`);
-    error.status = response.status;
-    error.data = data;
-    throw error;
-  }
+    const data = await response.json().catch(() => ({}));
 
-  return {
-    ok: response.ok,
-    status: response.status,
-    json: async () => data,
-    data
-  };
+    if (!response.ok) {
+        throw new Error(
+            data.message || `Request failed (${response.status})`
+        );
+    }
+
+    return {
+        ok: response.ok,
+        status: response.status,
+        json: async () => data,
+        data
+    };
 };
