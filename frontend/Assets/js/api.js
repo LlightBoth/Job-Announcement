@@ -1,12 +1,12 @@
 /* One API helper for local development and Render. */
 (() => {
   const API_BASE = (
-    configured || (
-      isLocal
-        ? "http://localhost:3000/api"
-        : "https://job-announcement.onrender.com/api"
-    )
-  ).replace(/\/+$/, "");
+  configured || (
+    isLocal
+      ? "http://localhost:3000/api"
+      : "https://job-announcement.onrender.com/api"
+  )
+).replace(/\/+$/, "");
 
   async function request(path, options = {}) {
     const endpoint = `${API_BASE}/${String(path).replace(/^\/+/, "")}`;
