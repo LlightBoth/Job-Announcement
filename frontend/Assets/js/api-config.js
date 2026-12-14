@@ -4,11 +4,9 @@
  * If frontend and backend are deployed separately, set window.API_BASE_URL
  * to the backend origin before this file is loaded (or edit the value below).
  */
-window.API_BASE_URL = window.API_BASE_URL || (
-  ['localhost', '127.0.0.1'].includes(window.location.hostname) && window.location.port !== '3000'
-    ? 'http://localhost:3000'
-    : ''
-);
+window.API_BASE_URL =
+  window.API_BASE_URL ||
+  "https://job-announcement.onrender.com";
 
 window.apiFetch = async function apiFetch(path, options = {}) {
   const response = await fetch(`${window.API_BASE_URL}${path}`, {
