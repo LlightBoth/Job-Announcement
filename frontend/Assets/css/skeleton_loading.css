@@ -1,0 +1,87 @@
+
+/* Skeleton loading */
+.skeleton-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.skeleton {
+    background: #e5e7eb;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+    );
+    animation: skeleton-loading 1.4s infinite;
+}
+
+@keyframes skeleton-loading {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skeleton-image {
+    width: 65px;
+    height: 65px;
+    border-radius: 10px;
+}
+
+.skeleton-title {
+    height: 20px;
+    width: 70%;
+    margin: 16px 0 12px;
+}
+
+.skeleton-company {
+    height: 14px;
+    width: 45%;
+    margin-bottom: 18px;
+}
+
+.skeleton-text {
+    height: 12px;
+    width: 100%;
+    margin-bottom: 9px;
+}
+
+.skeleton-text.short {
+    width: 65%;
+}
+
+.skeleton-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 22px;
+}
+
+.skeleton-price {
+    height: 18px;
+    width: 30%;
+}
+
+.skeleton-button {
+    height: 32px;
+    width: 65px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+        animation: none;
+    }
+}
